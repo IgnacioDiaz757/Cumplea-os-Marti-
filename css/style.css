@@ -1,0 +1,176 @@
+/* =====================================================================
+   style.css — Tokens, base, layout y pantallas de entrada
+   ===================================================================== */
+:root {
+  --ink: #100D12;
+  --wine: #381824;
+  --rose: #F2A9C5;
+  --blush: #F8DCE8;
+  --cream: #FFF8F5;
+  --lav: #B9A5E8;
+  --lav-soft: #DDD3F7;
+
+  --bg: var(--ink);
+  --text: var(--cream);
+  --muted: rgba(255, 248, 245, .7);
+  --faint: rgba(255, 248, 245, .45);
+  --surface: rgba(255, 248, 245, .055);
+  --surface-2: rgba(255, 248, 245, .09);
+  --line: rgba(248, 220, 232, .14);
+  --line-strong: rgba(248, 220, 232, .28);
+  --grad: linear-gradient(135deg, var(--rose), var(--lav));
+  --shadow: 0 18px 50px -18px rgba(0, 0, 0, .65);
+  --glow: 0 0 44px rgba(242, 169, 197, .22);
+
+  --r: 22px;
+  --r-sm: 14px;
+  --font-display: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: 'Birthstone', 'Snell Roundhand', 'Brush Script MT', cursive;
+  --font-ui: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --nav-h: 66px;
+  --side-w: 276px;
+  --top-h: 60px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.no-scroll { overflow: hidden; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(56, 24, 36, .9), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(110, 70, 150, .18), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text); font-family: var(--font-ui); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+img, svg, video { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, p, ul, ol, blockquote, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+code { background: var(--surface-2); padding: .1em .4em; border-radius: 6px; font-size: .9em; }
+[hidden] { display: none !important; }
+::selection { background: rgba(242, 169, 197, .4); }
+
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 8px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 999; background: var(--rose); color: var(--ink); padding: 10px 16px; border-radius: 10px; font-weight: 600; transition: top .2s; }
+.skip-link:focus { top: 12px; }
+
+#ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Tipografía */
+.display, .sec-title, .hero-name { font-family: var(--font-display); font-weight: 500; letter-spacing: -.01em; line-height: 1.05; }
+.display { font-size: clamp(1.9rem, 5vw, 2.7rem); }
+.h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 600; line-height: 1.15; }
+.h3 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rose); font-weight: 600; margin-bottom: 14px; }
+.kicker { font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; color: var(--rose); font-weight: 600; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.center { text-align: center; }
+.mt { margin-top: 36px; margin-bottom: 14px; }
+.inline { display: inline; vertical-align: -2px; }
+.ico { flex-shrink: 0; }
+
+/* ===================== LOADER ===================== */
+.loader { position: fixed; inset: 0; z-index: 400; display: grid; place-content: center; gap: 22px; justify-items: center; text-align: center; background: var(--ink); color: var(--blush); font-family: var(--font-display); font-size: 1.35rem; font-style: normal; transition: opacity .7s ease, visibility .7s; }
+.loader.done { opacity: 0; visibility: hidden; }
+.loader-heart { width: 54px; height: 54px; background: var(--grad); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2 0 3.7 1.1 5.3 3 1.6-1.9 3.3-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2 0 3.7 1.1 5.3 3 1.6-1.9 3.3-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat; filter: drop-shadow(0 0 18px rgba(242, 169, 197, .6)); animation: heartbeat 1.3s ease-in-out infinite; }
+
+/* ===================== ACCESO ===================== */
+.gate { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px; background: radial-gradient(700px 500px at 50% 30%, rgba(56, 24, 36, .85), rgba(16, 13, 18, .97)); transition: opacity .6s, transform .6s var(--ease); }
+.gate.leaving { opacity: 0; transform: scale(1.05); }
+.gate-card { width: min(420px, 100%); text-align: center; display: grid; gap: 14px; padding: 36px 28px; border-radius: 28px; background: var(--surface); border: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow), var(--glow); }
+.gate-heart { width: 64px; height: 64px; margin: 0 auto; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); color: var(--rose); }
+.gate form { display: grid; gap: 12px; margin-top: 8px; }
+.gate input { width: 100%; padding: 14px 18px; border-radius: 14px; background: rgba(0, 0, 0, .3); border: 1px solid var(--line-strong); text-align: center; font-size: 1rem; }
+.gate input:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 4px rgba(242, 169, 197, .18); }
+.gate-msg { min-height: 1.4em; color: var(--blush); font-size: .9rem; }
+
+/* ===================== BIENVENIDA ===================== */
+.welcome { position: fixed; inset: 0; z-index: 250; overflow-y: auto; display: grid; place-items: center; padding: 28px 20px; background: radial-gradient(900px 600px at 50% 40%, rgba(56, 24, 36, .55), rgba(16, 13, 18, .88) 70%); }
+.welcome-inner { width: min(760px, 100%); display: grid; justify-items: center; text-align: center; gap: 26px; transition: transform 1.2s var(--ease), opacity 1s, filter 1s; }
+.w-line { font-family: var(--font-display); font-style: normal; font-size: clamp(1.35rem, 4.4vw, 2.2rem); line-height: 1.3; color: var(--blush); }
+.w-line .w { display: inline-block; opacity: 0; filter: blur(8px); animation: wordIn 1s var(--ease) forwards; animation-delay: var(--d); }
+.w-closing { margin-top: 14px; font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 600; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0; animation: fadeUp 1.4s var(--ease) forwards; animation-delay: var(--d); }
+.w-meta, .w-heart, .w-btn { opacity: 0; animation: fadeUp 1.2s var(--ease) forwards; animation-delay: var(--d); }
+.w-name { font-family: var(--font-display); font-size: clamp(2.4rem, 8vw, 4rem); font-weight: 600; }
+.w-date { color: var(--muted); margin-top: 4px; font-size: .95rem; }
+.w-counter { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.w-counter > div { min-width: 62px; padding: 10px 6px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.w-counter b { display: block; font-family: var(--font-display); font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.w-counter small { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.big-heart { color: var(--rose); filter: drop-shadow(0 0 28px rgba(242, 169, 197, .6)); animation: heartbeat 1.6s ease-in-out infinite; }
+.big-heart svg { width: 84px; height: 84px; fill: currentColor; stroke: none; }
+.w-flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 55%, #fff 0, var(--rose) 18%, var(--wine) 52%, var(--ink) 80%); }
+.welcome.leaving .welcome-inner { transform: scale(1.35); opacity: 0; filter: blur(14px); }
+.welcome.leaving .w-flash { animation: flash 1.5s ease-in forwards; }
+
+/* ===================== APP / LAYOUT ===================== */
+.app { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; }
+.app.reveal { animation: appReveal 1.3s var(--ease) backwards; }
+.app-main { min-width: 0; }
+.sidebar { display: none; }
+.topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: calc(var(--top-h) + var(--safe-t)); padding: var(--safe-t) 16px 0; background: rgba(16, 13, 18, .72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.journey { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; }
+.journey i { display: block; height: 100%; width: 0; background: var(--grad); box-shadow: 0 0 12px var(--rose); transition: width .8s var(--ease); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
+.brand-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logo-heart { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--grad); color: var(--ink); flex-shrink: 0; box-shadow: 0 6px 20px -6px rgba(242, 169, 197, .7); }
+.logo-heart svg { fill: currentColor; stroke: none; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.journey-pct { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); }
+.vol { display: none; }
+.vol input { width: 90px; accent-color: var(--rose); }
+
+main { outline: none; }
+.view { position: relative; padding: 26px 0 calc(var(--nav-h) + var(--safe-b) + 40px); min-height: calc(100dvh - var(--top-h)); }
+.view.enter { animation: viewIn .7s var(--ease) both; }
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+.wrap.narrow { width: min(700px, 100% - 32px); }
+
+.sec-head { margin: 8px 0 26px; display: grid; gap: 8px; }
+.sec-head.center { text-align: center; justify-items: center; }
+.sec-title { font-size: clamp(2.2rem, 7vw, 3.6rem); }
+.sec-title.big { font-size: clamp(2.6rem, 9vw, 4.8rem); }
+.sec-intro { color: var(--muted); max-width: 56ch; }
+
+/* Barra inferior (móvil) */
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 60; transform: translateZ(0); will-change: transform; display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 8px calc(8px + var(--safe-b)); background: rgba(22, 16, 24, .82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid var(--line); }
+.bn-link { position: relative; display: grid; justify-items: center; gap: 2px; padding: 6px 2px; border-radius: 14px; font-size: .68rem; color: var(--faint); transition: color .25s, background .25s, transform .15s; }
+.bn-link:active { transform: scale(.92); }
+.bn-link.active { color: var(--rose); background: var(--surface); }
+.bn-link.active::after { content: ''; position: absolute; top: -9px; width: 26px; height: 3px; border-radius: 3px; background: var(--grad); box-shadow: 0 0 12px var(--rose); }
+.bn-link .st { display: none; }
+
+/* =====================================================================
+   Tipografía romántica: caligrafía (Birthstone) solo en títulos grandes.
+   Birthstone tiene un solo peso (400) y es chica, por eso va más grande.
+   El resto del texto, incluidas las cartas, va en Hanken Grotesk.
+   ===================================================================== */
+.display, .sec-title, .hero-name, .w-name, .w-closing, .fin-title, .fin-closing, .env-title {
+  font-family: var(--font-script); font-weight: 400; letter-spacing: 0; line-height: 1;
+}
+.display { font-size: clamp(2.8rem, 9vw, 4rem); }
+.sec-title { font-size: clamp(3.6rem, 12vw, 5.8rem); }
+.sec-title.big { font-size: clamp(4rem, 14vw, 7.2rem); }
+.hero-name { font-size: clamp(4.6rem, 17vw, 8rem); }
+.w-name { font-size: clamp(4rem, 13vw, 6.4rem); }
+.w-closing { font-size: clamp(3.2rem, 10vw, 5rem); }
+.fin-title, .fin-closing { font-size: clamp(3.6rem, 12vw, 6.2rem); }
+.env-title { font-size: 2.6rem; }
+.paper h2 { font-size: clamp(2.8rem, 9vw, 3.6rem); }
+.quiz-q, .gift-open .display, .reward .display { line-height: 1.1; }
+/* El degradado recortado en el texto no debe cortar los rulos de la caligrafía */
+.w-closing, .fin-closing { padding: .08em .12em .14em; }
+.sec-head, .hero-card { overflow: visible; }
+.hero-card { overflow: hidden; }
+.hero-name { padding-bottom: .06em; }
+.w-line, .hero-msg, .p-why, .rp, .fin-p { font-weight: 300; }
+.rp { font-weight: 400; letter-spacing: .005em; }

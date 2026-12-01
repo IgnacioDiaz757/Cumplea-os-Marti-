@@ -1,0 +1,51 @@
+/* =====================================================================
+   animations.css — Keyframes y modo de movimiento reducido
+   ===================================================================== */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes viewIn { from { opacity: 0; transform: translateY(16px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes wordIn { from { opacity: 0; filter: blur(8px); transform: translateY(8px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes appReveal { from { opacity: 0; transform: scale(1.04); filter: blur(14px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes flash { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes popIn { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: none; } }
+@keyframes dealIn { from { opacity: 0; transform: translateY(-40px) rotate(-14deg) scale(.9); } }
+
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.14); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 70% { transform: scale(1); } }
+@keyframes idleBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+@keyframes beat { 0% { transform: scale(1); } 30% { transform: scale(1.22); } 100% { transform: scale(1); } }
+@keyframes finGlow { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 30px rgba(242, 169, 197, .6)); } 50% { transform: scale(1.1); filter: drop-shadow(0 0 70px rgba(242, 169, 197, .95)); } }
+@keyframes breatheGlow { 0%, 100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+@keyframes breathe { 0%, 100% { transform: scale(.62); } 50% { transform: scale(1.05); } }
+@keyframes heartFly { 0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.4); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1.1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+@keyframes pulseOk { 0% { transform: scale(1); } 40% { transform: scale(1.03); } 100% { transform: scale(1); } }
+@keyframes boxShake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+@keyframes lidPop { 0% { transform: none; } 60% { transform: translate(10px, -34px) rotate(24deg); } 100% { transform: translate(14px, -20px) rotate(28deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes eq { from { height: 5px; } to { height: 24px; } }
+@keyframes wave { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, -30px) scale(1.18); } }
+@keyframes lbIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes lbInBack { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+
+.shake, .gate form.shake { animation: shake .5s; }
+
+/* ---------- Movimiento reducido (sistema o ajuste manual) ---------- */
+html.reduce-motion { scroll-behavior: auto; }
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0s !important;
+  transition-duration: .01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+html.reduce-motion .w-line .w, html.reduce-motion .w-closing, html.reduce-motion .w-meta, html.reduce-motion .w-heart, html.reduce-motion .w-btn { opacity: 1; filter: none; }
+html.reduce-motion .rp, html.reduce-motion .sign { opacity: 1; }
+html.reduce-motion .tl-item, html.reduce-motion .f-card, html.reduce-motion .promises li { opacity: 1; transform: none; }
+html.reduce-motion .fin-p { opacity: 1; transform: none; filter: none; }
+html.reduce-motion .player.playing .vinyl { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.reduce-motion) .loader-heart { animation: none; }
+}
+html.reduce-motion .mj-tile, html.reduce-motion .mj-board .mj-tile { animation-duration: .01s !important; }

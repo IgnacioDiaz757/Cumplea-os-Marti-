@@ -1,0 +1,195 @@
+/* =====================================================================
+   responsive.css — Mobile first. Móvil por defecto, mejoras para tablet y escritorio.
+   ===================================================================== */
+
+/* Teléfonos muy chicos */
+@media (max-width: 380px) {
+  .tiles, .letters-grid, .gifts-grid, .bd-grid { gap: 10px; }
+  .mem-card { grid-template-columns: 78px 1fr; }
+  .w-counter > div { min-width: 54px; }
+}
+
+/* Tablet */
+@media (min-width: 640px) {
+  .tiles { grid-template-columns: repeat(3, 1fr); }
+  .tile.special { grid-column: span 3; }
+  .letters-grid { grid-template-columns: repeat(3, 1fr); }
+  .gifts-grid { grid-template-columns: repeat(3, 1fr); }
+  .bd-grid { grid-template-columns: repeat(4, 1fr); }
+  .alb-grid { columns: 3; }
+  .dream-grid { grid-template-columns: repeat(2, 1fr); }
+  .prog-grid { grid-template-columns: repeat(2, 1fr); }
+  .add-row { grid-template-columns: 1fr 170px auto; }
+  .mem-open { grid-template-columns: 300px 1fr; align-items: start; gap: 30px; }
+  .more-grid { grid-template-columns: repeat(3, 1fr); }
+  .vol { display: block; }
+  .modal-panel { padding: 34px 32px 30px; }
+}
+
+/* Escritorio: sidebar fija, sin barra inferior */
+@media (min-width: 960px) {
+  .app { display: grid; grid-template-columns: var(--side-w) 1fr; }
+  .sidebar { display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; height: 100dvh; padding: 24px 16px 20px; background: rgba(16, 13, 18, .6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-right: 1px solid var(--line); }
+  .bottom-nav { display: none; }
+  .view { padding: 38px 0 80px; }
+  .topbar { padding-inline: 32px; }
+  #topTitle { display: inline; font-size: 1.3rem; }
+  .brand-txt { display: inline; }
+  .toasts { bottom: 24px; left: calc(50% + var(--side-w) / 2); }
+  .to-top { bottom: 24px; right: 24px; }
+  .dash { grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .hero-card { grid-column: span 4; padding: 40px 38px; }
+  .ring-card { grid-column: span 2; flex-direction: column; text-align: center; justify-content: center; }
+  .remember { grid-column: span 3; }
+  .random-mem { grid-column: span 3; }
+  .pending { grid-column: span 6; }
+  .tiles { grid-template-columns: repeat(4, 1fr); }
+  .tile.special { grid-column: span 4; }
+  .letters-grid { grid-template-columns: repeat(4, 1fr); }
+  .gifts-grid { grid-template-columns: repeat(5, 1fr); }
+  .alb-grid { columns: 4; }
+  .dream-grid { grid-template-columns: repeat(3, 1fr); }
+  .prog-grid { grid-template-columns: repeat(3, 1fr); }
+  .modal.sheet { place-items: center; padding: 14px; }
+  .modal.sheet .modal-panel { border-radius: 28px; transform: translateY(24px) scale(.96); }
+  .modal.sheet.in .modal-panel { transform: none; }
+  .paper { padding: 50px 56px 56px; }
+
+  /* Línea de tiempo alternada */
+  .timeline::before { left: 50%; margin-left: -1px; }
+  .tl-item { width: 50%; padding: 0 44px 0 0; margin-bottom: 30px; }
+  .tl-item.right { margin-left: 50%; padding: 0 0 0 44px; }
+  .tl-item .tl-dot { left: auto; right: -8px; }
+  .tl-item.right .tl-dot { right: auto; left: -8px; }
+  .tl-end { padding-left: 0; }
+  .future-path { max-width: 760px; margin-inline: auto; }
+}
+
+/* Escritorios amplios */
+@media (min-width: 1280px) {
+  .wrap { width: min(1120px, 100% - 64px); }
+}
+
+/* Móvil horizontal / pantallas bajas */
+@media (max-height: 520px) and (orientation: landscape) {
+  .welcome { place-items: start center; }
+  .welcome-inner { gap: 14px; }
+  .modal-panel { max-height: calc(100dvh - 14px); }
+}
+
+/* =====================================================================
+   REFUERZO MÓVIL (teléfonos, < 640px) y pantallas táctiles
+   ===================================================================== */
+html { overflow-x: clip; }
+
+@media (max-width: 639px) {
+  /* Zonas táctiles de al menos 44px */
+  .icon-btn { width: 44px; height: 44px; }
+  .btn { min-height: 46px; }
+  .btn-sm { min-height: 40px; }
+  .chip { padding: 10px 16px; min-height: 40px; }
+  .modal-close { width: 44px; height: 44px; margin: -16px -12px 0 0; }
+  .quiz-opt, .song, .bd-btn { min-height: 56px; }
+
+  /* Barra superior compacta */
+  .topbar { padding-inline: 12px; gap: 8px; }
+  .brand { font-size: 1.05rem; flex: 1; }
+  .top-actions { gap: 6px; flex-shrink: 0; }
+  .journey-pct { padding: 3px 8px; font-size: .7rem; }
+
+  /* Barra inferior: etiquetas que no se desbordan */
+  .bn-link { font-size: .66rem; min-height: 54px; align-content: center; }
+  .bn-link span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .view { padding-top: 18px; }
+  .sec-head { margin-bottom: 20px; }
+  .card { padding: 18px; border-radius: 20px; }
+  .hero-card { padding: 26px 20px; }
+
+  /* Bienvenida */
+  .welcome { padding: 24px 14px; align-items: start; }
+  .welcome-inner { gap: 20px; padding-block: 12px 24px; }
+  .w-counter { gap: 6px; }
+  .w-counter > div { min-width: 0; flex: 1 1 28%; max-width: 31%; padding: 8px 4px; }
+  .w-counter b { font-size: 1.45rem; }
+  .big-heart svg { width: 68px; height: 68px; }
+  .w-btn { width: 100%; max-width: 340px; }
+
+  /* Modales como hojas casi a pantalla completa */
+  .modal { padding: 8px; }
+  .modal-panel { padding: 26px 18px 22px; border-radius: 24px; max-height: calc(100dvh - 16px); }
+  .modal.sheet .modal-panel { max-height: 86dvh; }
+  .more-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Recuerdos */
+  .mem-card { grid-template-columns: 84px 1fr; gap: 12px; padding: 10px; }
+  .mem-body b { font-size: 1.2rem; }
+  .mem-stack { width: min(250px, 70vw); }
+  .note-paper { font-size: 1.25rem; }
+
+  /* Cartas */
+  .letters-grid { gap: 10px; }
+  .letter-card { padding: 14px; }
+  .letter-modal .modal-panel { max-height: calc(100dvh - 8px); }
+  .letter-stage { padding: 50px 10px 30px; }
+  .env-big { width: 230px; height: 156px; }
+  .paper { padding: 28px 22px 34px; }
+  .rp { font-size: 1.2rem; line-height: 1.65; }
+  .reader.large .rp { font-size: 1.4rem; }
+
+  /* Regalos */
+  .gifts-grid { gap: 10px; }
+  .gift-box { padding: 16px 8px 14px; }
+  .gift-box b { font-size: 1.05rem; }
+  .voucher { padding: 22px 16px; }
+
+  /* Día difícil / sueños */
+  .bd-grid { gap: 10px; }
+  .bd-btn { padding: 14px; font-size: .92rem; }
+  .bd-panel { padding: 28px 16px; }
+  .dream-top { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .dream-state { position: static; grid-column: 2; font-size: .64rem; }
+  .dream { grid-template-columns: 44px 1fr; row-gap: 4px; }
+
+  /* Música */
+  .player { padding: 22px 16px; }
+  .p-ctrl { gap: 18px; }
+
+  /* Álbum: lightbox con flechas abajo para no robar ancho a la foto */
+  .lightbox .modal-panel { padding: 14px 10px 74px; }
+  .lb { grid-template-columns: 1fr; position: relative; }
+  .lb-nav { position: absolute; bottom: -62px; z-index: 3; }
+  .lb-nav.prev { left: 22%; }
+  .lb-nav.next { right: 22%; }
+  .lb-fig figcaption p { font-size: 1.3rem; }
+  .alb-grid { column-gap: 10px; }
+
+  /* Corazón */
+  .h-count b { font-size: 3.4rem; }
+  .h-msg { font-size: 1.4rem; }
+
+  /* Final */
+  .finale-screen { padding: 20px 16px; }
+  .fin-p { font-size: 1.35rem; }
+  .fin-actions .btn { width: 100%; }
+
+  /* Progreso */
+  .prog-hero { justify-content: center; text-align: center; }
+  .toasts { width: calc(100% - 20px); }
+}
+
+/* Pantallas táctiles: sin "hover pegado" ni efectos que se queden al tocar */
+@media (hover: none) {
+  .btn:hover, .tile:hover, .mem-card:hover, .letter-card:hover, .gift-box:hover, .bd-btn:hover,
+  .dream:hover, .alb-item:hover, .quiz-opt:hover:not(:disabled), .side-link:hover, .play-btn:hover {
+    transform: none; filter: none;
+  }
+  .letter-card:hover .em-flap { transform: none; }
+  .letter-card.read:hover .em-flap { transform: rotateX(160deg); }
+  .hidden-heart:hover { opacity: .06; }
+}
+
+/* Sin selección / menú contextual en elementos de toque prolongado */
+.huge-heart, .hug-btn, .mini-heart, .pop-bubble, .kiss-btn {
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}

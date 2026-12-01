@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100D12">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Un pedacito de nosotros</title>
+  <meta name="description" content="Un regalo privado, hecho con amor.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F2A9C5' d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2 0 3.7 1.1 5.3 3 1.6-1.9 3.3-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Birthstone&family=Caveat:wght@500;600&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#views">Saltar al contenido</a>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <!-- Pantalla de carga -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
+    <div class="loader-heart" aria-hidden="true"></div>
+    <p>Preparando algo para <span id="loadName">vos</span>…</p>
+  </div>
+
+  <!-- Acceso opcional (config.js → access.enabled) -->
+  <div id="gate" class="gate" hidden></div>
+
+  <!-- Bienvenida -->
+  <div id="welcome" class="welcome" hidden></div>
+
+  <!-- Aplicación -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="journey" id="journey" role="progressbar" aria-label="Progreso del recorrido" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="journeyFill"></i></div>
+        <button class="brand" id="brand" aria-label="Un pedacito de nosotros — ir al inicio">
+          <span class="logo-heart" id="brandHeart"></span>
+          <span class="brand-txt" id="topTitle">Un pedacito de nosotros</span>
+        </button>
+        <div class="top-actions">
+          <span class="journey-pct" title="Progreso del recorrido"><span id="journeyText">0%</span></span>
+          <div class="vol"><input type="range" id="volRange" min="0" max="1" step="0.05" aria-label="Volumen de la música"></div>
+          <button class="icon-btn" id="btnMusic" aria-label="Reproducir música"></button>
+          <button class="icon-btn" id="btnSettings" aria-label="Ajustes"></button>
+        </div>
+      </header>
+
+      <main id="views" tabindex="-1"></main>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navegación"></nav>
+  </div>
+
+  <button class="to-top" id="toTop" aria-label="Volver arriba"></button>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <noscript><p style="padding:2rem;color:#fff">Esta página necesita JavaScript para funcionar.</p></noscript>
+
+  <!-- Orden de carga: config → núcleo → secciones → arranque. Scripts clásicos (funciona también abriendo el archivo directo). -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/welcome.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/memories.js"></script>
+  <script src="js/letters.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/gifts.js"></script>
+  <script src="js/bad-days.js"></script>
+  <script src="js/dreams.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/heart.js"></script>
+  <script src="js/album.js"></script>
+  <script src="js/future.js"></script>
+  <script src="js/finale.js"></script>
+  <script src="js/mahjong.js"></script>
+  <script src="js/night.js"></script>
+  <script src="js/easter-eggs.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
