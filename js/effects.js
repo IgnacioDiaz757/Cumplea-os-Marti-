@@ -31,7 +31,7 @@
   function master(c) {
     if (!masterNode) {
       const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 20; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.2;
-      const g = c.createGain(); g.gain.value = 1.6; comp.connect(g); g.connect(master(c)); masterNode = comp;
+      const g = c.createGain(); g.gain.value = 1.6; comp.connect(g); g.connect(c.destination); masterNode = comp;
     }
     return masterNode;
   }

@@ -82,6 +82,8 @@
       '<rect x="26" y="372" width="60" height="32" rx="9" fill="#df5348"/>' +
       '<rect x="12" y="422" width="10" height="11" fill="#3a2418"/><rect x="90" y="422" width="10" height="11" fill="#3a2418"/>' +
     '</g>' +
+    '<rect id="ntDark" width="400" height="560" fill="#05030c" opacity="0" pointer-events="none"/>' +
+    '<circle id="ntHint" cx="155" cy="313" r="24" fill="none" stroke="#ffe27a" stroke-width="3" pointer-events="none" style="display:none"/>' +
     '</svg>';
 
   function say(t, strong) { msg.innerHTML = t; msg.classList.toggle('big', !!strong); msg.classList.remove('pop'); void msg.offsetWidth; msg.classList.add('pop'); }
@@ -94,7 +96,7 @@
     rub = 0; stage = 'bed';
     root.classList.remove('dark');
     svg.classList.remove('shaking', 'cleaned', 'carry');
-    $('#ntBed').style.display = ''; $('#ntLamp').classList.add('pulse'); setBulb(true);
+    $('#ntBed').style.display = ''; $('#ntLamp').classList.add('pulse'); $('#ntHint').style.display = 'none'; setBulb(true);
     $('#ntCouch').style.transform = ''; $('#ntCouch').classList.remove('pulse');
     const sh = $('#ntShirt'); sh.classList.remove('up', 'grabbed', 'pulse', 'wiping'); stopShirt(); sh.setAttribute('tabindex', '-1');
     $('#ntGuy').classList.remove('on'); setGuy(120, 400, 1);
@@ -135,7 +137,7 @@
       later(() => {
         clearInterval(shakeT); clearInterval(hearts); shakeT = hearts = null;
         svg.classList.remove('shaking'); stage = 'waitOn';
-        $('#ntLamp').classList.add('pulse');
+        $('#ntLamp').classList.add('pulse'); $('#ntHint').style.display = '';
         say('Ufff. Tocá el <b>interruptor</b> para prender la luz.');
       }, 9000);
     });
@@ -160,7 +162,7 @@
   function lightsOn() {
     if (stage !== 'waitOn') return;
     stage = 'walk2';
-    $('#ntLamp').classList.remove('pulse');
+    $('#ntLamp').classList.remove('pulse'); $('#ntHint').style.display = 'none';
     say('Se levanta a prender la luz…');
     walkToSwitch(() => {
       NOS.fx.sfx('switch'); setBulb(true);
@@ -181,7 +183,7 @@
     if (stage !== 'search') return;
     stage = 'walking';
     $('#ntCouch').classList.remove('pulse');
-    setGuy(58, 322, 0.95); NOS.fx.sfx('drag');
+    setGuy(88, 294, 0.95); NOS.fx.sfx('drag');
     [0, 220, 440, 660, 880].forEach((ms) => later(() => NOS.fx.sfx('step'), ms));
     later(() => {
       const sh = $('#ntShirt'); sh.classList.add('up', 'pulse'); sh.setAttribute('tabindex', '0');
